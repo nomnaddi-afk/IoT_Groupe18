@@ -1,0 +1,36 @@
+PROJET IOT : SYSTEME DE PRESENCE RFID (GROUPE 18)
+================================================
+
+Prerequis :
+  - Python 3 (aucune bibliotheque externe requise)
+  - Pour la simulation Wokwi : cloudflared (winget install Cloudflare.cloudflared)
+
+Contenu du dossier :
+  - server.py                 : Serveur HTTP + API REST + gestion SQLite
+  - index.html                : Tableau de bord enseignant
+  - projet_iot_bdd.db         : Base de donnees SQLite (pre-remplie avec 4 etudiants)
+  - demarrer.bat              : Lance le serveur, ouvre le dashboard et demarre le tunnel
+  - lancer_tunnel.ps1         : Met a jour l'URL publique dans esp32_wokwi\sketch.ino
+  - esp32_wokwi\sketch.ino    : Code ESP32 pour Wokwi
+  - esp32_wokwi\diagram.json  : Schema de cablage Wokwi (ESP32 + PIR + 2 LEDs + Buzzer)
+
+Demarrage rapide (Windows) :
+  1) Double-cliquez sur demarrer.bat (mot de passe par defaut : groupe18).
+     (Sur Linux/macOS : lancez "python3 server.py" dans un terminal.)
+  2) Sur le dashboard (http://localhost:8080), connectez-vous puis cliquez sur "Demarrer seance".
+  3) Ouvrez Wokwi (wokwi.com), creez un projet ESP32 et collez :
+     - esp32_wokwi\diagram.json dans l'onglet diagram.json
+     - esp32_wokwi\sketch.ino dans l'onglet sketch.ino
+     (Le script lancer_tunnel.ps1 aura deja mis l'URL trycloudflare.com a jour dans sketch.ino.)
+  4) Demarrez la simulation Wokwi, cliquez sur "Simulate motion" sur le capteur PIR,
+     puis tapez un UID dans le Serial Monitor :
+       A3F2C1B4  (ELAGGUIDI Hafsa)
+       1B2C3D4E  (DOUAGHRI Hiba)
+       DEADBEEF  (JAABARI Rida)
+       CAFEBABE  (CHIGUER Ayoub)
+
+API ESP32 :
+  POST <adresse>/api/scan
+  Headers : Content-Type: application/json | X-Device-Key: iot-groupe18
+  Body    : {"uid": "A3F2C1B4", "pir": true}
+  Codes   : A_L_HEURE | EN_RETARD | DOUBLON | TOKEN_INCONNU | SEANCE_CLOTUREE | IGNORE
