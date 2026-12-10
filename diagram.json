@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "author": "Groupe 18 - Presence RFID",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir", "top": -140, "left": -120, "attrs": {} },
+    { "type": "wokwi-led", "id": "led_verte", "top": 40, "left": 180, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led_rouge", "top": 100, "left": 180, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 60, "left": 120, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 120, "left": 120, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": 180, "left": 180, "attrs": { "hasSound": "true" } }
+  ],
+  "connections": [
+    [ "esp:GND.1", "pir:GND", "black", [ "v0" ] ],
+    [ "esp:3V3", "pir:VCC", "red", [ "v0" ] ],
+    [ "esp:D13", "pir:OUT", "orange", [ "v0" ] ],
+    [ "esp:D26", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "led_verte:A", "green", [ "v0" ] ],
+    [ "esp:GND.2", "led_verte:C", "black", [ "v0" ] ],
+    [ "esp:D27", "r2:1", "red", [ "v0" ] ],
+    [ "r2:2", "led_rouge:A", "red", [ "v0" ] ],
+    [ "esp:GND.2", "led_rouge:C", "black", [ "v0" ] ],
+    [ "esp:D25", "buzzer:2", "purple", [ "v0" ] ],
+    [ "esp:GND.2", "buzzer:1", "black", [ "v0" ] ]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  },
+  "dependencies": {}
+}
